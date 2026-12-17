@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090608"><title>CART3R MHO // ONLINE</title>
+<style>
+:root{--bg:#080608;--panel:#130d10;--red:#ff2948;--line:#5a1c2b;--muted:#a58f96;--text:#f7edf0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#4b0c1b 0,transparent 35%),var(--bg);color:var(--text);font:14px system-ui,-apple-system,sans-serif}
+header{padding:24px 18px 16px;border-bottom:1px solid var(--line)}.brand{font-size:12px;letter-spacing:2px;color:var(--red);font-weight:900}.title{font-size:27px;font-weight:900;margin:7px 0 3px}.muted{color:var(--muted)}main{padding:16px;max-width:800px;margin:auto}.status{display:flex;gap:8px;align-items:center;color:#7cf0ac;font-size:11px;margin-top:12px}.dot{width:7px;height:7px;background:#55e99b;border-radius:50%;box-shadow:0 0 10px #55e99b}
+nav{display:flex;gap:7px;overflow:auto;padding:12px 16px;position:sticky;top:0;background:#090608ee;backdrop-filter:blur(12px);z-index:5;border-bottom:1px solid #30131b}
+nav button,.btn{border:1px solid var(--line);background:#180b10;color:#f7dfe5;border-radius:9px;padding:10px 13px;white-space:nowrap;font-weight:700}nav button.active,.btn.primary{background:var(--red);color:#180409;border-color:var(--red)}
+.panel{background:linear-gradient(145deg,#170e12,#0e0a0c);border:1px solid var(--line);border-radius:14px;padding:15px;margin:12px 0;box-shadow:0 8px 25px #0007}.panel h2{font-size:12px;letter-spacing:1.6px;color:var(--red);margin:0 0 12px}.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:#0b080a;border:1px solid #32151e;border-radius:10px;padding:13px}.stat b{display:block;font-size:21px}.stat small{color:var(--muted)}
+input,textarea,select{width:100%;background:#090709;color:white;border:1px solid #51202b;border-radius:9px;padding:12px;margin:5px 0 10px;outline:none}textarea{min-height:90px}label{font-size:12px;color:#cdbbc0}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}.entry{padding:11px 0;border-bottom:1px solid #32151e}.entry:last-child{border:0}.entry b{display:block}.entry small{color:var(--muted)}.hidden{display:none!important}.note{font-size:11px;color:var(--muted);line-height:1.5}.danger{color:#ff9aaa}.result{font-family:ui-monospace,monospace;background:#090709;border:1px dashed #713043;border-radius:9px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:42px}
+footer{text-align:center;color:#76666b;font-size:10px;padding:22px}
+</style></head>
+<body>
+<header><div class="brand">CART3R.JAILBREAK // MOBILE LAB</div><div class="title">MHO COMPANION</div><div class="muted">Online-ready hunter dashboard · iPhone edition</div><div class="status"><i class="dot"></i><span id="connection">LOCAL MODE · READY</span></div></header>
+<nav id="tabs">
+<button class="active" data-tab="home">Dashboard</button><button data-tab="bestiary">Monster DB</button><button data-tab="build">Build planner</button><button data-tab="items">Inventory</button><button data-tab="sync">Online sync</button>
+</nav>
+<main>
+<section id="home">
+ <div class="panel"><h2>SYSTEM OVERVIEW</h2><div class="stats"><div class="stat"><b id="monsterCount">0</b><small>Monster records</small></div><div class="stat"><b id="itemCount">0</b><small>Tracked supplies</small></div><div class="stat"><b>v1.1</b><small>Companion build</small></div><div class="stat"><b>WEB</b><small>Platform</small></div></div></div>
+ <div class="panel"><h2>QUICK ACCESS</h2><div class="row"><button class="btn" data-jump="bestiary">Open bestiary</button><button class="btn" data-jump="sync">Connect data source</button></div></div>
+ <div class="panel"><h2>NOTICE</h2><p class="note">A companion tracker only. It does not attach to Monster Hunter Outlanders, modify game memory, change stats, or bypass game protections. Online updates require a valid JSON data URL that you control or are authorized to use.</p></div>
+</section>
+<section id="bestiary" class="hidden">
+ <div class="panel"><h2>MONSTER DATABASE</h2><input id="monsterSearch" placeholder="Search monster name…"><div id="monsterList"></div></div>
+ <div class="panel"><h2>ADD PERSONAL RECORD</h2><label>Monster name</label><input id="mName" placeholder="Monster name"><div class="row"><div><label>Element</label><input id="mElement" placeholder="e.g. Fire"></div><div><label>Weakness</label><input id="mWeak" placeholder="e.g. Water"></div></div><label>Notes</label><textarea id="mNotes" placeholder="Hunt notes, observed behavior…"></textarea><button class="btn primary" id="addMonster">Save record</button></div>
+</section>
+<section id="build" class="hidden">
+ <div class="panel"><h2>BUILD PLANNER</h2><label>Weapon type</label><select id="weapon"><option>Great Sword</option><option>Long Sword</option><option>Sword & Shield</option><option>Dual Blades</option><option>Hammer</option><option>Bow</option><option>Other</option></select><label>Playstyle</label><select id="style"><option>Balanced</option><option>Damage</option><option>Survivability</option><option>Support</option><option>Mobility</option></select><label>Build notes</label><textarea id="buildNotes" placeholder="Skill priority, equipment, strategy…"></textarea><button class="btn primary" id="saveBuild">Save build locally</button><div class="result" id="buildResult">No build saved yet.</div></div>
+</section>
+<section id="items" class="hidden">
+ <div class="panel"><h2>INVENTORY TRACKER</h2><label>Zenny (manual count)</label><input id="zenny" type="number" min="0" value="0"><div id="supplies"></div><div class="row"><input id="itemName" placeholder="Supply name"><input id="itemQty" type="number" min="0" placeholder="Qty"></div><button class="btn primary" id="addItem">Add supply</button></div>
+</section>
+<section id="sync" class="hidden">
+ <div class="panel"><h2>ONLINE DATA SYNC</h2><p class="note">Masukkan URL endpoint JSON yang berisi data monster. App akan mengambil data dari endpoint tersebut saat tombol sync ditekan. Belum ada API resmi yang dikonfigurasi di project ini.</p><label>JSON data URL (HTTPS)</label><input id="dataUrl" type="url" placeholder="https://example.com/monsters.json"><div class="row"><button class="btn primary" id="syncNow">Sync now</button><button class="btn" id="clearUrl">Clear URL</button></div><div class="result" id="syncResult">Waiting for a data source.</div><p class="note">Format JSON yang didukung: array berisi objek dengan properti <code>name</code>, <code>element</code>, <code>weakness</code>, dan <code>notes</code>. Endpoint harus mengizinkan akses browser (CORS). Data yang berhasil diambil disimpan sebagai cache lokal.</p></div>
+ <div class="panel"><h2>DATA MANAGEMENT</h2><div class="row"><button class="btn" id="exportData">Export JSON</button><button class="btn" id="importData">Import JSON</button><input class="hidden" id="fileInput" type="file" accept="application/json"></div><p class="note">Export/import dipakai untuk backup dan memindahkan data tracker.</p></div>
+</section>
+</main><footer>CART3R.JAILBREAK · MHO COMPANION · INDEPENDENT FAN-MADE TRACKER</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='cart3r_mho_companion_v11';
+let state=JSON.parse(localStorage.getItem(KEY)||'{"monsters":[],"items":[{"name":"Potion","qty":0},{"name":"Mega Potion","qty":0}],"zenny":0,"build":null,"url":""}');
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function render(){
+ $('monsterCount').textContent=state.monsters.length;$('itemCount').textContent=state.items.length;
+ $('monsterList').innerHTML='';let q=$('monsterSearch').value.toLowerCase();
+ state.monsters.filter(m=>m.name.toLowerCase().includes(q)).forEach((m,i)=>{let d=document.createElement('div');d.className='entry';let b=document.createElement('b');b.textContent=m.name;let s=document.createElement('small');s.textContent=`Element: ${m.element||'—'} · Weakness: ${m.weakness||'—'}`;let p=document.createElement('p');p.className='note';p.textContent=m.notes||'';let del=document.createElement('button');del.className='btn';del.textContent='Delete';del.onclick=()=>{state.monsters.splice(state.monsters.indexOf(m),1);persist()};d.append(b,s,p,del);$('monsterList').append(d)});
+ $('supplies').innerHTML='';state.items.forEach(item=>{let d=document.createElement('div');d.className='entry';let b=document.createElement('b');b.textContent=item.name+' · '+item.qty;let minus=document.createElement('button');minus.className='btn';minus.textContent='−';minus.onclick=()=>{item.qty=Math.max(0,item.qty-1);persist()};let plus=document.createElement('button');plus.className='btn';plus.textContent='+';plus.onclick=()=>{item.qty++;persist()};let row=document.createElement('div');row.className='row';row.append(minus,plus);d.append(b,row);$('supplies').append(d)});
+ $('zenny').value=state.zenny;$('dataUrl').value=state.url||'';
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b))});
+document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>document.querySelector(`[data-tab="${b.dataset.jump}"]`).click());
+$('monsterSearch').oninput=render;
+$('addMonster').onclick=()=>{let name=$('mName').value.trim();if(!name)return alert('Isi nama monster dulu.');state.monsters.push({name,element:$('mElement').value.trim(),weakness:$('mWeak').value.trim(),notes:$('mNotes').value.trim()});['mName','mElement','mWeak','mNotes'].forEach(id=>$(id).value='');persist()};
+$('zenny').onchange=()=>{state.zenny=Math.max(0,Number($('zenny').value)||0);persist()};
+$('addItem').onclick=()=>{let name=$('itemName').value.trim(),qty=Math.max(0,Number($('itemQty').value)||0);if(!name)return alert('Isi nama supply.');state.items.push({name,qty});$('itemName').value='';$('itemQty').value='';persist()};
+$('saveBuild').onclick=()=>{state.build={weapon:$('weapon').value,style:$('style').value,notes:$('buildNotes').value};$('buildResult').textContent=JSON.stringify(state.build,null,2);persist()};
+$('dataUrl').onchange=()=>{state.url=$('dataUrl').value.trim();localStorage.setItem(KEY,JSON.stringify(state))};
+$('clearUrl').onclick=()=>{state.url='';$('dataUrl').value='';localStorage.setItem(KEY,JSON.stringify(state));$('syncResult').textContent='Data URL cleared.'};
+$('syncNow').onclick=async()=>{let url=$('dataUrl').value.trim();if(!url.startsWith('https://')){$('syncResult').textContent='Please enter a valid HTTPS JSON URL.';return}state.url=url;$('syncResult').textContent='Connecting…';$('connection').textContent='SYNC IN PROGRESS';try{let response=await fetch(url,{headers:{'Accept':'application/json'}});if(!response.ok)throw new Error('HTTP '+response.status);let data=await response.json();if(!Array.isArray(data))throw new Error('JSON root must be an array');let clean=data.filter(x=>x&&typeof x.name==='string').map(x=>({name:x.name,element:String(x.element||''),weakness:String(x.weakness||''),notes:String(x.notes||'')}));if(!clean.length)throw new Error('No valid monster records found');state.monsters=clean;persist();$('syncResult').textContent=`SYNC SUCCESS\\nImported ${clean.length} monster records.\\nCached locally on this iPhone.`;$('connection').textContent='ONLINE SYNC SUCCESS'}catch(e){$('syncResult').textContent='SYNC FAILED\\n'+e.message+'\\nCheck the URL, JSON format, network, and CORS settings.';$('connection').textContent='LOCAL MODE · SYNC FAILED'}};
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cart3r-mho-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importData').onclick=()=>$('fileInput').click();
+$('fileInput').onchange=async e=>{try{let parsed=JSON.parse(await e.target.files[0].text());if(!Array.isArray(parsed.monsters)||!Array.isArray(parsed.items))throw new Error('Backup format invalid');state={...state,...parsed};persist();alert('Import successful')}catch(err){alert('Import failed: '+err.message)}};
+render();
+</script></body></html>
